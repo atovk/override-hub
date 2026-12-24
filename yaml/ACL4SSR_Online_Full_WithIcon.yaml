@@ -1,9 +1,88 @@
+ipv6: false
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  respect-rules: true
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  direct-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback: []
+  nameserver-policy!:
+    "geosite:cn,private":
+      - https://223.5.5.5/dns-query
+      - https://1.12.12.12/dns-query
+    "time.*.com,ntp.*.com,+.pool.ntp.org,+.msftconnecttest.com,+.msftncsi.com,+.push.apple.com":
+      - https://223.5.5.5/dns-query
+      - https://1.12.12.12/dns-query
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "time.*.com"
+    - "ntp.*.com"
+    - "+.pool.ntp.org"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "+.push.apple.com"
+    - "+.mtalk.google.com"
+    - "+.mobile-gtalk.l.google.com"
+    - "alt1-mtalk.google.com"
+    - "alt2-mtalk.google.com"
+    - "alt3-mtalk.google.com"
+    - "alt4-mtalk.google.com"
+    - "alt5-mtalk.google.com"
+    - "alt6-mtalk.google.com"
+    - "alt7-mtalk.google.com"
+    - "alt8-mtalk.google.com"
+    - "localhost.ptlogin2.qq.com"
+    - "localhost.sec.qq.com"
+    - "+.srv.nintendo.net"
+    - "xbox.*.microsoft.com"
+    - "+.xboxlive.com"
+    - "+.battlenet.com.cn"
+    - "+.market.xiaomi.com"
+    - "+.mijia.tech"
+
+sniffer!:
+  enable: true
+  parse-pure-ip: true
+  override-destination: false
+  force-dns-mapping: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "Mijia Cloud"
+    - "+.push.apple.com"
+
 proxy-groups:
   - name: 节点选择
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
     type: select
     proxies:
       - 自动选择
+      - AI-UNHK
       - 台湾节点
       - 狮城节点
       - 日本节点
@@ -11,15 +90,18 @@ proxy-groups:
       - 韩国节点
       - 香港节点
       - 手动切换
+      - 家庭带宽
       - DIRECT
   - name: 手动切换
     icon: https://testingcf.jsdelivr.net/gh/shindgewongxj/WHATSINStash@master/icon/select.png
     include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
     type: select
   - name: 自动选择
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
     type: url-test
     include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
     interval: 300
     tolerance: 50
   - name: 电报消息
@@ -35,37 +117,20 @@ proxy-groups:
       - 韩国节点
       - 香港节点
       - 手动切换
-      - DIRECT
-  - name: OpenAi
-    icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bot.png
-    type: select
-    proxies:
-      - 节点选择
-      - 自动选择
-      - AI-UNHK
-      - 狮城节点
-      - 台湾节点
-      - 日本节点
-      - 美国节点
-      - 韩国节点
-      - 香港节点
-      - 手动切换
+      - 家庭带宽
       - DIRECT
   - name: AI-UNHK
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
     type: select
     include-all: true
-    exclude-filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B|港|🇭🇰|hong\s*kong|(?:^|[^a-z])hkg?(?:$|[^a-z])|澳门|澳門|🇲🇴|macau|macao|回国|中国|大陆|🇨🇳|china|俄罗斯|俄国|莫斯科|伯力|圣彼得堡|🇷🇺|russia|(?:^|[^a-z])rus?(?:$|[^a-z])|白俄|🇧🇾|belarus|伊朗|🇮🇷|iran|朝鲜|🇰🇵|古巴|🇨🇺
     proxies:
-      - 节点选择
-      - 自动选择
       - 狮城节点
       - 台湾节点
       - 日本节点
       - 美国节点
       - 韩国节点
-      - 手动切换
-      - DIRECT
+      - 家庭带宽
   - name: 油管视频
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
     type: select
@@ -79,6 +144,7 @@ proxy-groups:
       - 美国节点
       - 韩国节点
       - 手动切换
+      - 家庭带宽
       - DIRECT
   - name: 奈飞视频
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
@@ -94,6 +160,7 @@ proxy-groups:
       - 美国节点
       - 韩国节点
       - 手动切换
+      - 家庭带宽
       - DIRECT
   - name: 巴哈姆特
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bahamut.png
@@ -102,6 +169,7 @@ proxy-groups:
       - 台湾节点
       - 节点选择
       - 手动切换
+      - 家庭带宽
       - DIRECT
   - name: 哔哩哔哩
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/bilibili.png
@@ -123,6 +191,7 @@ proxy-groups:
       - 美国节点
       - 韩国节点
       - 手动切换
+      - 家庭带宽
       - DIRECT
   - name: 国内媒体
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
@@ -134,6 +203,7 @@ proxy-groups:
       - 狮城节点
       - 日本节点
       - 手动切换
+      - 家庭带宽
   - name: 谷歌FCM
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
     type: select
@@ -147,19 +217,22 @@ proxy-groups:
       - 韩国节点
       - 香港节点
       - 手动切换
+      - 家庭带宽
   - name: 微软Bing
     icon: https://testingcf.jsdelivr.net/gh/shindgewongxj/WHATSINStash@master/icon/bing.png
     type: select
     proxies:
-      - DIRECT
+      - AI-UNHK
       - 节点选择
       - 美国节点
-      - 香港节点
       - 台湾节点
       - 狮城节点
       - 日本节点
       - 韩国节点
+      - 香港节点
       - 手动切换
+      - 家庭带宽
+      - DIRECT
   - name: 微软云盘
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png
     type: select
@@ -173,6 +246,7 @@ proxy-groups:
       - 日本节点
       - 韩国节点
       - 手动切换
+      - 家庭带宽
   - name: 微软服务
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
     type: select
@@ -186,6 +260,7 @@ proxy-groups:
       - 日本节点
       - 韩国节点
       - 手动切换
+      - 家庭带宽
   - name: 苹果服务
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
     type: select
@@ -199,6 +274,7 @@ proxy-groups:
       - 日本节点
       - 韩国节点
       - 手动切换
+      - 家庭带宽
   - name: 游戏平台
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
     type: select
@@ -212,10 +288,12 @@ proxy-groups:
       - 日本节点
       - 韩国节点
       - 手动切换
+      - 家庭带宽
   - name: 网易音乐
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netease_Music.png
     type: select
     include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
     filter: (?i)网易|音乐|NetEase|Music
     proxies:
       - DIRECT
@@ -244,73 +322,94 @@ proxy-groups:
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png
     type: select
     proxies:
+      - AI-UNHK
       - 节点选择
-      - 自动选择
-      - DIRECT
-      - 香港节点
-      - 台湾节点
       - 狮城节点
+      - 台湾节点
       - 日本节点
       - 美国节点
       - 韩国节点
+      - 香港节点
+      - 自动选择
       - 手动切换
+      - 家庭带宽
+      - DIRECT
   - name: 香港节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
     include-all: true
-    filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
+    filter: (?i)港|🇭🇰|hong\s*kong|(?:^|[^a-z])hkg?(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 日本节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
     include-all: true
-    filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
+    filter: (?i)日本|🇯🇵|川日|东京|大阪|泉日|埼玉|沪日|深日|广日|名古屋|福冈|北海道|japan|(?:^|[^a-z])jpn?(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 美国节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
     include-all: true
-    filter: (?i)美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
+    filter: (?i)美国|🇺🇸|🇺🇲|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|迈阿密|亚特兰大|丹佛|united\s*states|(?:^|[^a-z])usa?(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 台湾节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
     include-all: true
-    filter: (?i)台|新北|彰化|TW|Taiwan
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
+    filter: (?i)台湾|台灣|🇹🇼|台北|新北|彰化|台中|高雄|新竹|桃园|沪台|深台|广台|hinet|taiwan|(?:^|[^a-z])(tw|twn)(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 狮城节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
     include-all: true
-    filter: (?i)新加坡|坡|狮城|SG|Singapore
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
+    filter: (?i)新加坡|🇸🇬|狮城|沪新|深新|广新|singapore|(?:^|[^a-z])sgp?(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
   - name: 韩国节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
     include-all: true
-    filter: (?i)KR|Korea|KOR|首尔|韩|韓
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
+    filter: (?i)韩国|韓國|🇰🇷|首尔|春川|釜山|仁川|沪韩|深韩|korea|(?:^|[^a-z])(kr|kor)(?:$|[^a-z])
     type: url-test
     interval: 300
     tolerance: 50
+  - name: 家庭带宽
+    icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png
+    include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B|港|🇭🇰|hong\s*kong|(?:^|[^a-z])hkg?(?:$|[^a-z])|澳门|澳門|🇲🇴|macau|macao|回国|中国|大陆|🇨🇳|china|俄罗斯|俄国|莫斯科|伯力|圣彼得堡|🇷🇺|russia|(?:^|[^a-z])rus?(?:$|[^a-z])|白俄|🇧🇾|belarus|伊朗|🇮🇷|iran|朝鲜|🇰🇵|古巴|🇨🇺
+    filter: (?i)家庭带宽|家宽|家用|宽带|住宅|双isp|原生isp|residential|broadband|(?:^|[^a-z])home(?:$|[^a-z])
+    type: fallback
+    interval: 300
+    proxies:
+      - REJECT-DROP
   - name: 奈飞节点
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
     include-all: true
-    filter: (?i)NF|奈飞|解锁|Netflix|NETFLIX|Media
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
+    filter: (?i)奈飞|解锁|netflix|(?:^|[^a-z])(nf|media)(?:$|[^a-z])
     type: select
+    proxies:
+      - 节点选择
   - name: GLOBAL
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
     include-all: true
+    exclude-filter: (?i)Traffic|Expire|频道|订阅|流量|到期|重置|官网|剩余|套餐|群组|网址|公告|失联|\d+\s*[GMT]B
     type: select
     proxies:
       - 节点选择
       - 手动切换
+      - 家庭带宽
       - 自动选择
       - 电报消息
-      - OpenAi
       - AI-UNHK
       - 油管视频
       - 奈飞视频
@@ -337,7 +436,7 @@ proxy-groups:
       - 韩国节点
       - 奈飞节点
 
-rule-providers:
+rule-providers!:
   LocalAreaNetwork:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/LocalAreaNetwork.list
     path: ./ruleset/LocalAreaNetwork.list
@@ -537,14 +636,14 @@ rule-providers:
   ChinaDomain:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaDomain.list
     path: ./ruleset/ChinaDomain.list
-    behavior: domain
+    behavior: classical
     interval: 86400
     format: text
     type: http
   ChinaCompanyIp:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaCompanyIp.list
     path: ./ruleset/ChinaCompanyIp.list
-    behavior: ipcidr
+    behavior: classical
     interval: 86400
     format: text
     type: http
@@ -557,20 +656,111 @@ rule-providers:
     type: http
 
 rules:
+  # 局域网直连
   - "RULE-SET,LocalAreaNetwork,全球直连"
+
+  # 阻断 QUIC (UDP 443)（防止家宽/链式代理 UDP 出口不一致暴露中转机房 IP，浏览器 0 延迟平滑回退 TCP TLS）
+  - "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT"
+
+  # WebRTC STUN 封堵（防浏览器穿透代理探测本机真实公网/局域网 IP）
+  - "DST-PORT,3478,REJECT-DROP"
+  - "DST-PORT,5349,REJECT-DROP"
+  - "DST-PORT,19302,REJECT-DROP"
+  - "DOMAIN-REGEX,^stun\\d*\\.,REJECT-DROP"
+
+  # 保护家宽与机场账号：macOS / Windows 双端 BT 与国内网盘进程强制直连（防 BT 穿透进美国家宽触发 DMCA 封停）
+  - "PROCESS-NAME-REGEX,(?i)^(qbittorrent|transmission|transmission-daemon|utorrent|bitcomet|deluge|vuze|webtorrent|webtorrent helper|thunder|downloadservice|aria2c|folx|fdm|motrix|nettransport|baidunetdisk|baidunetdisk_mac|weiyun)(\\.exe)?$,全球直连"
+
+  # 广告拦截与白名单
   - "RULE-SET,UnBan,全球直连"
   - "RULE-SET,BanAD,广告拦截"
   - "RULE-SET,BanProgramAD,应用净化"
+
+  # 防同会话出口 IP 撕裂：人机验证 / 反欺诈设备指纹 / 支付风控 / 统一登录组件
+  - "DOMAIN-SUFFIX,recaptcha.net,AI-UNHK"
+  - "DOMAIN-SUFFIX,challenges.cloudflare.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,hcaptcha.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,arkoselabs.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,funcaptcha.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,stripe.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,stripe.network,AI-UNHK"
+  - "DOMAIN-SUFFIX,fpjs.io,AI-UNHK"
+  - "DOMAIN-SUFFIX,fingerprint.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,fpnpmcdn.net,AI-UNHK"
+  - "DOMAIN-SUFFIX,sift.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,siftscience.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,datadome.co,AI-UNHK"
+  - "DOMAIN-SUFFIX,perimeterx.net,AI-UNHK"
+  - "DOMAIN-SUFFIX,kasada.io,AI-UNHK"
+  - "DOMAIN-SUFFIX,sardine.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,riskified.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,castle.io,AI-UNHK"
+  - "DOMAIN-SUFFIX,auth0.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,workos.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,authkit.app,AI-UNHK"
+  - "DOMAIN-SUFFIX,clerk.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,clerk.dev,AI-UNHK"
+  - "DOMAIN-SUFFIX,stytch.com,AI-UNHK"
+
+  # AI 平台、地区特性开关与主流大模型补全
+  - "RULE-SET,AI-MIX,AI-UNHK"
+  - "RULE-SET,OpenAi,AI-UNHK"
+  - "DOMAIN-SUFFIX,prodregistryv2.org,AI-UNHK"
+  - "DOMAIN-SUFFIX,featureassets.org,AI-UNHK"
+  - "DOMAIN-SUFFIX,featuregates.org,AI-UNHK"
+  - "DOMAIN-SUFFIX,statsig.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,statsigapi.net,AI-UNHK"
+  - "DOMAIN-SUFFIX,livekit.cloud,AI-UNHK"
+  - "DOMAIN-SUFFIX,githubcopilot.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,copilot-telemetry.githubusercontent.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,x.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,twitter.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,cursorapi.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,cursor-cdn.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,windsurf.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,windsurf.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,codeium.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,exafunction.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,augmentcode.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,devin.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,cognition.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,openrouter.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,huggingface.co,AI-UNHK"
+  - "DOMAIN-SUFFIX,hf.co,AI-UNHK"
+  - "DOMAIN-SUFFIX,poe.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,character.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,cohere.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,cohere.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,replicate.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,together.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,fireworks.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,cerebras.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,elevenlabs.io,AI-UNHK"
+  - "DOMAIN-SUFFIX,midjourney.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,suno.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,suno.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,runwayml.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,pika.art,AI-UNHK"
+  - "DOMAIN-SUFFIX,v0.dev,AI-UNHK"
+  - "DOMAIN-SUFFIX,manus.im,AI-UNHK"
+  - "DOMAIN-SUFFIX,dify.ai,AI-UNHK"
+  - "DOMAIN-SUFFIX,deepmind.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,deepmind.google,AI-UNHK"
+  - "DOMAIN-SUFFIX,labs.google,AI-UNHK"
+  - "DOMAIN-SUFFIX,ai.google,AI-UNHK"
+  - "DOMAIN-SUFFIX,firebase.studio,AI-UNHK"
+  - "DOMAIN,jules.google.com,AI-UNHK"
+  - "DOMAIN,idx.google.com,AI-UNHK"
+
+  # 基础服务分流
   - "RULE-SET,GoogleFCM,谷歌FCM"
   - "RULE-SET,GoogleCN,全球直连"
   - "RULE-SET,SteamCN,全球直连"
-  - "RULE-SET,AI-MIX,AI-UNHK"
   - "RULE-SET,Bing,微软Bing"
   - "RULE-SET,OneDrive,微软云盘"
   - "RULE-SET,Microsoft,微软服务"
   - "RULE-SET,Apple,苹果服务"
   - "RULE-SET,Telegram,电报消息"
-  - "RULE-SET,OpenAi,OpenAi"
   - "RULE-SET,NetEaseMusic,网易音乐"
   - "RULE-SET,Epic,游戏平台"
   - "RULE-SET,Origin,游戏平台"
@@ -578,6 +768,17 @@ rules:
   - "RULE-SET,Steam,游戏平台"
   - "RULE-SET,Nintendo,游戏平台"
   - "RULE-SET,YouTube,油管视频"
+
+  # Google 账号鉴权、API 与主站会话一致性保护（置于 YouTube 与 GoogleCN 之后，不占视频与更新带宽）
+  - "DOMAIN,accounts.google.com,AI-UNHK"
+  - "DOMAIN,myaccount.google.com,AI-UNHK"
+  - "DOMAIN,ogs.google.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,googleapis.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,googleusercontent.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,gstatic.com,AI-UNHK"
+  - "DOMAIN-SUFFIX,google.com,AI-UNHK"
+
+  # 媒体与国内外兜底分流
   - "RULE-SET,Netflix,奈飞视频"
   - "RULE-SET,Bahamut,巴哈姆特"
   - "RULE-SET,BilibiliHMT,哔哩哔哩"
@@ -585,8 +786,9 @@ rules:
   - "RULE-SET,ChinaMedia,国内媒体"
   - "RULE-SET,ProxyMedia,国外媒体"
   - "RULE-SET,ProxyGFWlist,节点选择"
-  - "RULE-SET,ChinaDomain,全球直连"
-  - "RULE-SET,ChinaCompanyIp,全球直连"
+  - "RULE-SET,ChinaDomain,全球直连,no-resolve"
+  - "RULE-SET,ChinaCompanyIp,全球直连,no-resolve"
   - "RULE-SET,Download,全球直连"
-  - "GEOIP,CN,全球直连"
+  - "GEOSITE,cn,全球直连"
+  - "GEOIP,CN,全球直连,no-resolve"
   - "MATCH,漏网之鱼"
